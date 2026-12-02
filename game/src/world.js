@@ -29,7 +29,7 @@ export function plotAt(world, col, row) {
 export function createWorld(seed) {
   const plots = [];
   for (let i = 0; i < COLS * ROWS; i++) {
-    plots.push({ crop: null, growth: 0, water: 0, sparkle: 0 });
+    plots.push({ crop: null, growth: 0, water: 0 });
   }
   return {
     seed,
@@ -80,7 +80,7 @@ export function plant(world, plot) {
   world.seeds[key]--;
   plot.crop = key;
   plot.growth = 0;
-  plot.water = Math.max(plot.water, 0.25);
+  plot.water = 0;
   world.totalPlanted++;
   setMessage(world, `${CROPS[key].name} planted! Water it to help it grow.`);
   return true;
@@ -111,8 +111,9 @@ export function harvest(world, plot) {
   plot.crop = null;
   plot.growth = 0;
   plot.water = 0;
-  plot.sparkle = 1;
-  const bonus = pay > CROPS[key].sellPrice ? ' (festival x2!)' : '';
+  const bonus = isFestival(world.day)
+    ? ' (festival x2!)'
+    : featuredCrop(world.day) === key ? ' (star crop x2!)' : '';
   setMessage(world, `Harvested a ${CROPS[key].name} for ${pay} coins${bonus}`);
   return true;
 }

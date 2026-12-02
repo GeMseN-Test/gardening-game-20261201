@@ -104,7 +104,7 @@ export function attachInput(canvas, worldRef, onAction) {
       world.selectedSeed = CROP_KEYS[Number(k) - 1];
       world.tool = world.selectedSeed;
       onAction('select');
-    } else if (k === 'w' || k === '4') {
+    } else if (k === 'w') {
       world.tool = 'water';
       onAction('tool');
     } else if (k === ' ') {
